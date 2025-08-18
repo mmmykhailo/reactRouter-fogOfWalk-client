@@ -40,6 +40,14 @@ export function MainMenubar({
 		setMapStyle(value);
 	};
 
+	const handleFogOpacityChange = (value: string) => {
+		const opacity = parseFloat(value);
+		setFogOpacity(opacity);
+		if (opacity < 0.5) {
+			setFogStyle("classic");
+		}
+	};
+
 	const handleFogStyleChange = (value: FogStyle) => {
 		if (value === "inverted" && mapStyle === "satelite") {
 			setMapStyle("light");
@@ -66,9 +74,10 @@ export function MainMenubar({
 						<MenubarSubContent>
 							<MenubarRadioGroup
 								value={fogOpacity.toString()}
-								onValueChange={(value) => setFogOpacity(parseFloat(value))}
+								onValueChange={handleFogOpacityChange}
 							>
 								<MenubarRadioItem value="0">Hidden</MenubarRadioItem>
+								<MenubarRadioItem value="0.3">30%</MenubarRadioItem>
 								<MenubarRadioItem value="0.5">50%</MenubarRadioItem>
 								<MenubarRadioItem value="0.7">70%</MenubarRadioItem>
 								<MenubarRadioItem value="0.8">80%</MenubarRadioItem>
