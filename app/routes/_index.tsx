@@ -75,7 +75,7 @@ export default function Home() {
 
       <SelectFilesDialog
         isOpen={parsedTracks.length === 0}
-        onSelectFilesCLick={handleSelectFilesClick}
+        onSelectFilesClick={handleSelectFilesClick}
       />
 
       <div className="relative flex w-full">
