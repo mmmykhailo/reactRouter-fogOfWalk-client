@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Pane, useMap } from "react-leaflet";
 import { discoveryRadiusMeters } from "~/lib/constants";
 import type { Track } from "~/types";
+import type { FogStyle, MapStyle } from "./map";
 
 const buffer = 2000;
 
@@ -13,8 +14,8 @@ interface FogOfWarProps {
 	currentZoom: number;
 	fogOpacity?: number;
 	tileUrl: string;
-	mapStyle?: string;
-	fogStyle?: string;
+	mapStyle?: MapStyle;
+	fogStyle?: FogStyle;
 }
 
 export const Fog = ({
