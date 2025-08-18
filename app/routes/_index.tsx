@@ -1,4 +1,4 @@
-import { use, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { MainMenubar } from "~/components/main-menubar";
 import Map, { mapStyles, type FogStyle, type MapStyle } from "~/components/map";
 import { SelectFilesDialog } from "~/components/select-files-dialog";
@@ -17,7 +17,6 @@ export default function Home() {
   const [parsedTracks, setParsedTracks] = useState<Track[]>([]);
   const [fogOpacity, setFogOpacity] = useState(0.5);
   const [mapStyle, setMapStyle] = useState<MapStyle>("light");
-  const [mapStyleOld, setMapStyleOld] = useState<MapStyle>("light");
   const [fogStyle, setFogStyle] = useState<FogStyle>("inverted");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -52,15 +51,6 @@ export default function Home() {
     setParsedTracks([]);
     setSelectedTrackId(null);
   };
-
-  useEffect(() => {
-    if (mapStyle === "satelite") {
-      setFogStyle("classic");
-    } else if (mapStyleOld === "satelite") {
-      setFogStyle("inverted");
-    }
-    setMapStyleOld(mapStyle);
-  }, [mapStyle]);
 
   return (
     <>
