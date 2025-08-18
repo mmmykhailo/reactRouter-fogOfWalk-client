@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { MainMenubar } from "~/components/main-menubar";
-import Map, { mapStyles, type FogStyle, type MapStyle } from "~/components/map";
+import Map, { type FogStyle, type MapStyle } from "~/components/map";
 import { SelectFilesDialog } from "~/components/select-files-dialog";
 import { SelectedTrackSheet } from "~/components/selected-track-sheet";
 import { parseActivityFiles } from "~/lib/utils/parsers/unified-parser";
